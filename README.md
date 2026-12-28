@@ -10,6 +10,14 @@ Save the HTML file and open it in a browser. It works offline. Filter by destina
 
 ![Dashboard comparing low ratings across response windows and delivery delays](docs/preview.png)
 
+## Power BI report
+
+[Explore four pages and download the Power BI project](powerbi/README.md) · [DAX and Power Query](powerbi/Olist.SemanticModel/definition/tables)
+
+The report covers delivery trends, destination performance, survey timing and daily review capacity. It includes 27 DAX measures and embedded aggregate data. Open `powerbi/Olist.pbip` in Power BI Desktop on Windows and refresh. The design preview below was reconstructed from the report definitions. Desktop rendering remains unverified.
+
+[![Power BI review timing design preview](powerbi/page-3.png)](powerbi/README.md)
+
 ## What the survey measures
 
 Olist sends a survey when the order arrives or the estimated delivery date is due, according to the [data card](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). An unhappy customer can respond while still waiting. The answer timestamp lets us examine how strongly this matters.

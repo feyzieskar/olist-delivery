@@ -1,0 +1,29 @@
+{
+  "name": "Olist",
+  "dataColors": [
+    "#00776C",
+    "#C95027",
+    "#4774A2",
+    "#E4A741",
+    "#795F96",
+    "#4D918D"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#10343D",
+  "tableAccent": "#00776C",
+  "good": "#00776C",
+  "bad": "#C95027",
+  "neutral": "#B68010",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#10343D"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#46616C"
+    }
+  }
+}

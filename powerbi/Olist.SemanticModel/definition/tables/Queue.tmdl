@@ -1,0 +1,94 @@
+table Queue
+
+	measure 'Orders checked' = VAR cap = SELECTEDVALUE('Queue'[rank], 10) RETURN CALCULATE(SUM('Queue'[checks]), KEEPFILTERS('Queue'[rank] = cap))
+		formatString: #,0
+
+	measure 'Delays found' = VAR cap = SELECTEDVALUE('Queue'[rank], 10) RETURN CALCULATE(SUM('Queue'[model]), KEEPFILTERS('Queue'[rank] = cap))
+		formatString: #,0
+
+	measure 'Rule hits' = VAR cap = SELECTEDVALUE('Queue'[rank], 10) RETURN CALCULATE(SUM('Queue'[rule]), KEEPFILTERS('Queue'[rank] = cap))
+		formatString: #,0
+
+	measure 'Actual delays' = VAR cap = SELECTEDVALUE('Queue'[rank], 10) RETURN CALCULATE(SUM('Queue'[late]), KEEPFILTERS('Queue'[rank] = cap))
+		formatString: #,0
+
+	measure 'Eligible orders' = VAR cap = SELECTEDVALUE('Queue'[rank], 10) RETURN CALCULATE(SUM('Queue'[orders]), KEEPFILTERS('Queue'[rank] = cap))
+		formatString: #,0
+
+	measure 'Extra detections' = [Delays found] - [Rule hits]
+		formatString: #,0
+
+	measure 'False alerts' = [Orders checked] - [Delays found]
+		formatString: #,0
+
+	measure 'Missed delays' = [Actual delays] - [Delays found]
+		formatString: #,0
+
+	measure 'Precision' = DIVIDE([Delays found], [Orders checked])
+		formatString: 0.0%
+
+	measure 'Recall' = DIVIDE([Delays found], [Actual delays])
+		formatString: 0.0%
+
+	measure 'Rule recall' = DIVIDE([Rule hits], [Actual delays])
+		formatString: 0.0%
+
+	measure 'Lift' = DIVIDE([Precision], DIVIDE([Actual delays], [Eligible orders]))
+		formatString: 0.00"x"
+
+	column 'month'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'capacity'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: capacity
+		sortByColumn: rank
+
+	column 'rank'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rank
+		isHidden
+
+	column 'orders'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: orders
+		isHidden
+
+	column 'late'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: late
+		isHidden
+
+	column 'checks'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: checks
+		isHidden
+
+	column 'model'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: model
+		isHidden
+
+	column 'rule'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rule
+		isHidden
+
+	partition Queue = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("Vc1BCsQwDEPRuwRmpwFLrt30LCX3v0Y9iyYT0EKLB/++m4z9a9nQ4tMQSLsSJ+Ey8EIf+De0QrSpUoEauTP9mBajXPAOxnLnSjKydK+mQ3W5qxl9XbrhsOK7m9XXUUfgdITGeAA=", BinaryEncoding.Base64), Compression.Deflate)),
+				    Source = Table.FromRows(Rows, ["month", "capacity", "rank", "orders", "late", "checks", "model", "rule"]),
+				    Typed = Table.TransformColumnTypes(Source, {{"month", type text}, {"capacity", type text}, {"rank", Int64.Type}, {"orders", Int64.Type}, {"late", Int64.Type}, {"checks", Int64.Type}, {"model", Int64.Type}, {"rule", Int64.Type}}, "en-US")
+				in
+				    Typed
