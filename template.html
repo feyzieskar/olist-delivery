@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>After the promise · Olist</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      background: #f6f5f0;
+      color: #152f36;
+      font: 16px/1.48 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 1170px;
+      margin: auto;
+      padding: 28px 32px;
+    }
+    header,
+    .row,
+    .grid,
+    .metrics {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    header,
+    small,
+    label {
+      font:
+        bold 12px ui-monospace,
+        monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    header {
+      border-bottom: 1px solid #bbc6c3;
+      padding-bottom: 14px;
+    }
+    h1 {
+      font: normal clamp(39px, 5vw, 68px) / 1.06 Georgia;
+      letter-spacing: -2px;
+      margin: 26px 0 12px;
+    }
+    h2 {
+      font-size: 21px;
+      margin: 0 0 6px;
+      letter-spacing: -0.6px;
+    }
+    p {
+      margin: 6px 0;
+      color: #486067;
+    }
+    article {
+      padding: 23px;
+      background: white;
+      border: 1px solid #dce1dc;
+      border-radius: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+    section {
+      margin: 22px 0;
+    }
+    .grid {
+      align-items: stretch;
+    }
+    .dark {
+      background: #14343c;
+      color: white;
+      border: none;
+    }
+    .dark p {
+      color: #d1dfdc;
+    }
+    b {
+      color: #a23c20;
+    }
+    small {
+      color: #067469;
+    }
+    .dark small {
+      color: #97e2cd;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 82px 1fr 68px;
+      align-items: center;
+      margin: 13px 0;
+      font-size: 14px;
+    }
+    .bar strong {
+      text-align: right;
+    }
+    i {
+      height: 13px;
+      background: #eef2ef;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    i span {
+      display: block;
+      height: 100%;
+      background: #087c70;
+    }
+    .dark i {
+      background: #32535b;
+    }
+    .dark i span {
+      background: #81dbc0;
+    }
+    select,
+    button {
+      padding: 9px 12px;
+      border: 1px solid #b3c4bf;
+      border-radius: 7px;
+      background: white;
+      font: 15px system-ui;
+      color: inherit;
+      cursor: pointer;
+    }
+    .metrics {
+      margin: 16px 0;
+      border-block: 1px solid #cbd4d1;
+      padding: 16px 0;
+    }
+    .metrics div {
+      flex: 1;
+    }
+    .metrics strong {
+      display: block;
+      font: 34px Georgia;
+    }
+    .note,
+    footer {
+      font-size: 14px;
+      color: #52686c;
+    }
+    a {
+      color: #006d64;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chart {
+      display: flex;
+      height: 157px;
+      gap: 5px;
+      align-items: end;
+      border-bottom: 1px solid #b2c1bf;
+      margin-top: 14px;
+    }
+    .chart button {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: #087c70;
+      border-radius: 3px 3px 0 0;
+      padding: 0;
+    }
+    .chart button:hover,
+    .chart button:focus {
+      background: #d96339;
+    }
+    .axis {
+      display: flex;
+      justify-content: space-between;
+      color: #52686c;
+      font-size: 12px;
+      margin: 6px 0 16px;
+    }
+    footer {
+      border-top: 1px solid #b2c1bf;
+      padding: 16px 0;
+    }
+    #budget {
+      font-weight: bold;
+    }
+    #detail {
+      min-height: 44px;
+    }
+    @media (max-width: 780px) {
+      main {
+        padding: 18px;
+      }
+      .grid,
+      .row {
+        display: block;
+      }
+      article {
+        margin-top: 12px;
+        padding: 17px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .metrics strong {
+        font-size: 27px;
+      }
+      .filters {
+        margin-top: 12px;
+      }
+      header,
+      small {
+        font-size: 10px;
+      }
+      .bar {
+        grid-template-columns: 76px 1fr 62px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <span>OLIST &nbsp; / &nbsp; BRAZIL</span><span>Jan 2017 – Jul 2018</span>
+    </header>
+    <h1>After the delivery promise</h1>
+    <p>
+      When customers rate a late order matters. Many answer before the parcel
+      arrives.
+    </p>
+    <section class="grid">
+      <article class="dark">
+        <small>01 &nbsp; / &nbsp; All rated orders</small>
+        <h2>1–2 star reviews by delivery status</h2>
+        <div id="all"></div>
+        <p id="full"></p>
+      </article>
+      <article>
+        <small>02 &nbsp; / &nbsp; Responses from receipt onward</small>
+        <h2>How much of the gap remains?</h2>
+        <div id="post"></div>
+        <p id="subset"></p>
+      </article>
+    </section>
+    <p class="note">
+      Both comparisons cover all states and months. Restricting by response time
+      changes the sample. Neither gap measures a causal effect.
+    </p>
+    <section>
+      <div class="row">
+        <h2>Explore delivery performance</h2>
+        <div class="filters">
+          <select aria-label="Destination state" id="state">
+            <option value="">All states</option></select
+          ><select aria-label="Purchase period" id="year">
+            <option value="">All months</option>
+            <option>2017</option>
+            <option>2018</option></select
+          ><button id="reset">Reset</button>
+        </div>
+      </div>
+      <div class="metrics" id="stats"></div>
+      <div class="grid">
+        <article>
+          <h2>Low ratings by days past promise</h2>
+          <p class="note">Share of rated orders · all response times</p>
+          <div id="bands"></div>
+          <p class="note" id="counts"></p>
+        </article>
+        <article>
+          <h2>Late deliveries by purchase month</h2>
+          <p class="note" id="scale"></p>
+          <div class="chart" id="trend"></div>
+          <div class="axis" id="axis"></div>
+          <p id="detail"></p>
+          <small>Choose a bar for details</small>
+        </article>
+      </div>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Which orders should a team check first?</h2>
+        <select id="budget" aria-label="Daily capacity">
+          <option value=".05">5% daily</option>
+          <option value=".1" selected>10% daily</option>
+          <option value=".2">20% daily</option>
+        </select>
+      </div>
+      <p>
+        June–July 2018 backtest · all destinations · daily capacity rounded up
+      </p>
+      <article style="margin-top: 16px">
+        <h2>Share of late orders identified</h2>
+        <div id="compare"></div>
+        <p id="impact"></p>
+      </article>
+      <p class="note">
+        The baseline prioritizes the shortest promised window. Both strategies
+        rank orders at day end. Only completed deliveries are observable here. A
+        flag indicates risk, not a prevented delay.
+      </p>
+    </section>
+    <footer>
+      Source ·
+      <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce"
+        >Olist on Kaggle</a
+      >
+      · Aggregated and adapted under
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        >CC BY-NC-SA 4.0</a
+      >
+      ·
+      <a href="https://github.com/feyzieskar/olist-delivery"
+        >Methods and code</a
+      >
+    </footer>
+  </main>
+  <script>
+    const data = __cube__,
+      tests = __backtest__,
+      sens = __sensitivity__;
+    const el = (id) => document.getElementById(id),
+      num = (n) => n.toLocaleString("en-US"),
+      pct = (x) => (isFinite(x) ? (100 * x).toFixed(1) + "%" : "—");
+    function bar(name, x, warm = false) {
+      return (
+        '<div class="bar"><span>' +
+        name +
+        '</span><i><span style="width:' +
+        (x * 100 || 0) +
+        "%;" +
+        (warm ? "background:#ed8057" : "") +
+        '"></span></i><strong>' +
+        pct(x) +
+        "</strong></div>"
+      );
+    }
+    sens.slice(0, 2).forEach((s, i) => {
+      el(i ? "post" : "all").innerHTML =
+        bar("On time", s.on_time_low) + bar("Late", s.late_low, true);
+      el(i ? "subset" : "full").textContent =
+        (s.gap * 100).toFixed(1) +
+        " percentage points apart · " +
+        num(s.late_n) +
+        " late orders with ratings.";
+    });
+    const states = [...new Set(data.map((r) => r.destination))].sort();
+    states.forEach((s) => el("state").add(new Option(s, s)));
+    const sum = (a, k) => a.reduce((s, r) => s + r[k], 0);
+    function update() {
+      const f = data.filter(
+        (r) =>
+          (!el("state").value || r.destination === el("state").value) &&
+          r.month.startsWith(el("year").value),
+      );
+      const n = sum(f, "orders"),
+        l = sum(f, "late_count"),
+        v = sum(f, "rated");
+      el("stats").innerHTML = [
+        ["Delivered", num(n)],
+        ["Late orders", num(l)],
+        ["Late rate", pct(l / n)],
+        ["Low ratings", pct(sum(f, "low") / v)],
+      ]
+        .map(
+          ([k, x]) =>
+            "<div><small>" + k + "</small><strong>" + x + "</strong></div>",
+        )
+        .join("");
+      const labels = ["Early", "On date", "1–2", "3–5", "6–10", "11+"],
+        counts = [];
+      el("bands").innerHTML = labels
+        .map((b, i) => {
+          let a = f.filter((r) => r.band === b),
+            c = sum(a, "rated");
+          counts.push(num(c));
+          return bar(b, sum(a, "low") / c, i > 1);
+        })
+        .join("");
+      el("counts").textContent =
+        "Rated orders, top to bottom · " +
+        counts.join(" / ") +
+        ". A dash means no ratings.";
+      let months = [...new Set(f.map((r) => r.month))].sort().map((m) => {
+        let a = f.filter((r) => r.month === m),
+          o = sum(a, "orders"),
+          j = sum(a, "late_count");
+        return { m, o, j, x: j / o };
+      });
+      const max = Math.max(
+        0.05,
+        Math.ceil(Math.max(...months.map((r) => r.x)) * 20) / 20,
+      );
+      el("scale").textContent = "Scale 0–" + pct(max) + " · months with orders";
+      el("trend").replaceChildren();
+      let peak = months.reduce((a, b) => (a.x > b.x ? a : b));
+      months.forEach((r) => {
+        let b = document.createElement("button");
+        b.style.height = Math.max(1, (100 * r.x) / max) + "%";
+        b.title =
+          r.m +
+          " · " +
+          num(r.j) +
+          " of " +
+          num(r.o) +
+          " late (" +
+          pct(r.x) +
+          ")";
+        b.setAttribute("aria-label", b.title);
+        b.onclick =
+          b.onfocus =
+          b.onmouseenter =
+            () => (el("detail").textContent = b.title);
+        if (r === peak) el("detail").textContent = "Peak · " + b.title;
+        el("trend").append(b);
+      });
+      el("axis").innerHTML =
+        "<span>" + months[0].m + "</span><span>" + months.at(-1).m + "</span>";
+    }
+    function compare() {
+      let [m, b] = tests.filter(
+        (r) => r.period === "overall" && r.budget === +el("budget").value,
+      );
+      el("compare").innerHTML =
+        bar("Model", m.recall) + bar("Shortest", b.recall);
+      el("impact").textContent =
+        "With " +
+        num(m.flagged) +
+        " checks, the model identified " +
+        m.hits +
+        " of " +
+        m.late +
+        " delays versus " +
+        b.hits +
+        " for the baseline. Only " +
+        pct(m.precision) +
+        " of model flags were late.";
+    }
+    el("state").onchange = el("year").onchange = update;
+    el("reset").onclick = () => {
+      el("state").value = el("year").value = "";
+      update();
+    };
+    el("budget").onchange = compare;
+    compare();
+    update();
+  </script>
+</html>
