@@ -29,7 +29,7 @@ class PowerBITests(unittest.TestCase):
         self.assertEqual(len(d), len(reference))
         check = reference.merge(d, on=keys, validate="1:1", suffixes=("_csv", ""))
         self.assertEqual(len(check), len(reference))
-        for c in ("orders", "late_count", "rated", "low"):
+        for c in ("orders", "late_count", "rated", "low", "post", "post_low"):
             self.assertTrue(check[c].eq(check[c + "_csv"]).all())
         self.assertTrue((check.goods - check.goods_brl).abs().lt(0.005).all())
         self.assertEqual(d.post.sum(), 84763)

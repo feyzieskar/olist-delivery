@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Olist · Delivery analytics</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f3f6f4;
+      color: #133740;
+      font: 15px/1.45 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      background: #0e333c;
+      color: white;
+    }
+    main,
+    .wrap,
+    footer {
+      max-width: 1260px;
+      margin: auto;
+      padding: 22px 30px;
+    }
+    .row,
+    nav,
+    .filters,
+    .line,
+    .pair {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .row {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    small,
+    .brand {
+      font:
+        bold 12px ui-monospace,
+        monospace;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    .brand {
+      color: #98e3cf;
+    }
+    header a {
+      color: white;
+    }
+    a {
+      color: #006e65;
+      text-underline-offset: 4px;
+    }
+    .wrap {
+      padding-bottom: 0;
+    }
+    nav {
+      margin-top: 20px;
+      gap: 28px;
+    }
+    nav a {
+      color: #bfd6d9;
+      text-decoration: none;
+      padding: 8px 0 14px;
+      border-bottom: 3px solid transparent;
+      font-weight: 550;
+    }
+    nav a[aria-current] {
+      color: white;
+      border-color: #72e5bb;
+    }
+    h1 {
+      font: normal 39px/1.15 Georgia;
+      margin: 0 0 6px;
+      letter-spacing: -1px;
+    }
+    p {
+      color: #506872;
+      margin: 3px 0;
+    }
+    select,
+    button {
+      background: white;
+      font: inherit;
+      color: inherit;
+      border: 1px solid #c7d6d3;
+      border-radius: 7px;
+      padding: 8px 11px;
+      cursor: pointer;
+    }
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+      color: #49636a;
+    }
+    .filters {
+      align-items: end;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    section,
+    .metrics {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    section {
+      grid-template-columns: 1.35fr 1fr;
+    }
+    article {
+      min-width: 0;
+      border: 1px solid #dce6e2;
+      background: white;
+      border-radius: 14px;
+      padding: 19px 22px;
+    }
+    .metrics article:first-child {
+      background: #006d62;
+      color: white;
+    }
+    .metrics article:nth-child(3) strong {
+      color: #b94420;
+    }
+    .metrics strong {
+      display: block;
+      font-size: 30px;
+      letter-spacing: -1px;
+      font-weight: 600;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.4px;
+      margin: 0 0 3px;
+    }
+    article p,
+    footer,
+    aside {
+      font-size: 13px;
+    }
+    aside {
+      padding: 12px 16px;
+      border-left: 4px solid #00766b;
+      background: #e0efea;
+    }
+    .line {
+      font-size: 13px;
+      margin-top: 13px;
+      gap: 8px;
+    }
+    .line > span {
+      width: 70px;
+    }
+    .line b {
+      width: 62px;
+      text-align: right;
+    }
+    .track {
+      flex: 1;
+      background: #eef3f1;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .track i {
+      display: block;
+      background: #00796c;
+      height: 12px;
+    }
+    .pair {
+      gap: 5px;
+    }
+    .pair i {
+      height: 8px;
+    }
+    .rust {
+      background: #d56035 !important;
+    }
+    .plot {
+      display: flex;
+      gap: 6px;
+      height: 148px;
+      margin: 14px 0 0;
+      border-bottom: 1px solid #a6bdb8;
+    }
+    .plot button {
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      display: flex;
+      align-items: end;
+      background: transparent;
+    }
+    .plot i {
+      display: block;
+      width: 100%;
+      background: #00796c;
+      border-radius: 3px 3px 0 0;
+    }
+    .plot button:is(:hover, :focus, [aria-pressed="true"]) i {
+      background: #d56035;
+    }
+    .axis {
+      font-size: 12px;
+      color: #526c70;
+      margin: 5px 0 12px;
+    }
+    .scroll {
+      overflow: auto;
+      max-height: 330px;
+    }
+    table {
+      font-size: 13px;
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      padding: 10px 7px;
+      text-align: right;
+      border-bottom: 1px solid #e7edeb;
+    }
+    th {
+      background: #edf4f1;
+      position: sticky;
+      top: 0;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td button {
+      padding: 3px 8px;
+      color: #006e65;
+    }
+    button:hover {
+      background: #e2f4ed;
+    }
+    .wide {
+      grid-column: 1/-1;
+    }
+    .green {
+      color: #00796c;
+    }
+    .orange {
+      color: #b34822;
+    }
+    footer {
+      border-top: 1px solid #cbd8d4;
+      padding-bottom: 30px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 850px) {
+      section {
+        grid-template-columns: 1fr;
+      }
+      .metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+      nav {
+        display: grid;
+        gap: 0 14px;
+        grid-template-columns: 1fr 1fr;
+        font-size: 14px;
+      }
+      main,
+      .wrap,
+      footer {
+        padding-inline: 15px;
+      }
+      article {
+        padding: 15px;
+      }
+      .metrics strong {
+        font-size: clamp(18px, 4vw, 26px);
+      }
+      small {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+      }
+      h1 {
+        font-size: 32px;
+      }
+      .metrics,
+      section {
+        gap: 10px;
+      }
+      .filters {
+        gap: 6px;
+      }
+      select,
+      button {
+        padding: 8px 6px;
+      }
+      .plot {
+        gap: 3px;
+      }
+    }
+  </style>
+  <header>
+    <div class="wrap">
+      <div class="row">
+        <span class="brand"
+          >Olist &nbsp; / &nbsp; Brazil &nbsp; · &nbsp; Delivery analytics</span
+        ><a href="https://github.com/feyzieskar/olist-delivery">GitHub ↗</a>
+      </div>
+      <nav>
+        <a href="#overview">01 &nbsp; Overview</a
+        ><a href="#states">02 &nbsp; Destinations</a
+        ><a href="#reviews">03 &nbsp; Review timing</a
+        ><a href="#strategy">04 &nbsp; Strategy</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="row">
+      <div>
+        <h1></h1>
+        <p id="intro"></p>
+      </div>
+      <div class="filters">
+        <label
+          >Purchase year<select id="year">
+            <option value="">All years</option>
+            <option>2017</option>
+            <option>2018</option>
+          </select></label
+        ><label
+          >Destination<select id="state">
+            <option value="">All states</option>
+          </select></label
+        >
+        <label
+          >Test month<select id="month">
+            <option value="overall">Both months</option>
+            <option value="2018-06">June 2018</option>
+            <option value="2018-07">July 2018</option>
+          </select></label
+        ><label
+          >Daily capacity<select id="budget">
+            <option value=".05">5%</option>
+            <option value=".1" selected>10%</option>
+            <option value=".2">20%</option>
+          </select></label
+        ><button id="reset">Reset</button>
+      </div>
+    </div>
+    <div id="stats" class="metrics" aria-live="polite"></div>
+    <aside></aside>
+    <section></section>
+  </main>
+  <footer class="row">
+    <span
+      >Source ·
+      <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce"
+        >Olist on Kaggle</a
+      >
+      · Adapted under
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        >CC BY-NC-SA 4.0</a
+      ></span
+    ><span
+      ><a href="brief.html">Research summary</a> &nbsp; · &nbsp;
+      <a href="https://github.com/feyzieskar/olist-delivery/tree/main/powerbi"
+        >Power BI project</a
+      ></span
+    >
+  </footer>
+  <script>
+    const data = __cube__,
+      tests = __backtest__,
+      find = (q) => document.querySelector(q),
+      el = (id) => find("#" + id),
+      num = (n) => n.toLocaleString("en-US"),
+      pct = (x) => (Number.isFinite(x) ? (100 * x).toFixed(1) + "%" : "—"),
+      money = (x) => "R$ " + num(Math.round(x)),
+      unique = (f, k) => [...new Set(f.map((r) => r[k]))].sort();
+    const bands = ["Early", "On date", "1–2", "3–5", "6–10", "11+"];
+    function stats(f) {
+      const sum = (k) => f.reduce((n, r) => n + r[k], 0),
+        n = sum("orders"),
+        l = sum("late_count"),
+        v = sum("rated"),
+        p = sum("post");
+      return {
+        n,
+        l,
+        v,
+        p,
+        g: sum("goods_brl"),
+        rate: l / n,
+        low: sum("low") / v,
+        after: sum("post_low") / p,
+        before: (v - p) / v,
+      };
+    }
+    function panel(title, note, body, wide = false) {
+      return (
+        '<article class="' +
+        (wide ? "wide" : "") +
+        '"><h2>' +
+        title +
+        "</h2><p>" +
+        note +
+        "</p>" +
+        body +
+        "</article>"
+      );
+    }
+    function table(headers, rows) {
+      return (
+        '<div class="scroll"><table><thead><tr>' +
+        headers.map((h) => "<th>" + h + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        rows
+          .map(
+            (r) =>
+              "<tr>" + r.map((c) => "<td>" + c + "</td>").join("") + "</tr>",
+          )
+          .join("") +
+        "</tbody></table></div>"
+      );
+    }
+    function bar(s, x, style = "") {
+      return (
+        '<div class="line"><span>' +
+        s +
+        '</span><div class="track"><i class="' +
+        style +
+        '" style="width:' +
+        (x * 100 || 0) +
+        '%"></i></div><b>' +
+        pct(x) +
+        "</b></div>"
+      );
+    }
+    function dual(s, x, y) {
+      return (
+        '<div class="pair">' +
+        bar(s, x).replace('class="line"', 'class="line" style="flex:1"') +
+        "</div>" +
+        bar("", y, "rust").replace(
+          'class="line"',
+          'class="line" style="margin-top:3px"',
+        )
+      );
+    }
+    function trend(f, k, title) {
+      let rows = unique(f, "month")
+        .map((m) => [m, stats(f.filter((r) => r.month === m))])
+        .filter(([, s]) => isFinite(s[k]));
+      if (!rows.length)
+        return panel(title, "No observations for this selection.", "");
+      let max = Math.max(...rows.map(([, s]) => s[k])),
+        fmt = (x) => (k === "n" ? num(x) : pct(x)),
+        peak = rows.find(([, s]) => s[k] === max);
+      let caption = ([m, s]) =>
+        k === "n"
+          ? m + " · " + num(s.n) + " orders"
+          : m +
+            " · " +
+            fmt(s[k]) +
+            " · " +
+            num(k === "before" ? s.v : s.n) +
+            (k === "before" ? " ratings" : " orders");
+      return panel(
+        title,
+        "Select a month for details · scale 0 to " + fmt(max),
+        '<div class="plot">' +
+          rows
+            .map(
+              (r) =>
+                '<button aria-label="' +
+                caption(r) +
+                '" aria-pressed="' +
+                (r === peak) +
+                '"><i style="height:' +
+                Math.max(1, (100 * r[1][k]) / (max || 1)) +
+                '%"></i></button>',
+            )
+            .join("") +
+          '</div><div class="row axis"><span>' +
+          rows[0][0] +
+          "</span>" +
+          rows.at(-1)[0] +
+          "</div><b>Peak · " +
+          caption(peak) +
+          "</b>",
+      );
+    }
+    const pages = {
+      overview: [
+        "Delivery overview",
+        "January 2017 – July 2018 · Completed deliveries",
+      ],
+      states: [
+        "Destination performance",
+        "Compare delay counts with local delivery rates.",
+      ],
+      reviews: [
+        "Review timing",
+        "How does response timing change the low rating rate?",
+      ],
+      strategy: [
+        "Daily review strategy",
+        "June–July 2018 · Model vs shortest promised window",
+      ],
+    };
+    unique(data, "destination").forEach((s) =>
+      el("state").add(new Option(s, s)),
+    );
+    function render() {
+      let key = location.hash.slice(1);
+      if (!Object.hasOwn(pages, key)) key = "overview";
+      const queue = key === "strategy";
+      document.querySelectorAll("nav a").forEach((a) => {
+        if (a.hash === "#" + key) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+      find("h1").textContent = pages[key][0];
+      el("intro").textContent = pages[key][1];
+      for (let id of ["state", "year", "month", "budget"])
+        el(id).parentElement.hidden =
+          queue !== ["month", "budget"].includes(id);
+      let f = data.filter(
+          (r) =>
+            r.month.startsWith(el("year").value) &&
+            (!el("state").value || el("state").value === r.destination),
+        ),
+        s = stats(f),
+        a = stats(f.filter((r) => !r.late_count)),
+        b = stats(f.filter((r) => r.late_count));
+      let groups = [
+          ["On time", a],
+          ["Late", b],
+        ],
+        severity = bands.map((k) => [k, stats(f.filter((r) => r.band === k))]);
+      let cards, note, body;
+      if (key === "overview") {
+        cards = [
+          ["Delivered orders", num(s.n)],
+          ["Item value", money(s.g)],
+          ["Late deliveries", pct(s.rate)],
+          ["Low ratings", pct(s.low)],
+        ];
+        note =
+          num(s.l) +
+          " orders arrived after the promised date. " +
+          num(s.v) +
+          " ratings inform the 1–2 star share. Merchandise excludes freight.";
+        body =
+          trend(f, "rate", "Late deliveries by purchase month") +
+          panel(
+            "Low ratings by days past promise",
+            "Share of rated orders · all response times",
+            severity.map(([k, x]) => bar(k, x.low, "rust")).join(""),
+          ) +
+          trend(f, "n", "Delivered orders by purchase month") +
+          panel(
+            "Delivery outcomes",
+            "On time includes delivery on the promised day.",
+            table(
+              ["Status", "Orders", "Rated", "Low ratings"],
+              groups.map(([k, x]) => [k, num(x.n), num(x.v), pct(x.low)]),
+            ),
+          );
+      } else if (key === "states") {
+        cards = [
+          ["Late orders", num(s.l)],
+          ["Delivered orders", num(s.n)],
+          ["Late rate", pct(s.rate)],
+          ["Average basket", "R$ " + (s.g / s.n).toFixed(2)],
+        ];
+        note =
+          "Select a state code to focus all delivery pages. Delay share uses the selected destinations. Small samples can produce volatile rates.";
+        let states = unique(f, "destination")
+          .map((k) => [k, stats(f.filter((r) => r.destination === k))])
+          .sort((a, b) => b[1].l - a[1].l);
+        body =
+          panel(
+            "State comparison",
+            "Ranked by number of delays",
+            table(
+              [
+                "State",
+                "Late",
+                "Share",
+                "Delivered",
+                "Late rate",
+                "Low ratings",
+              ],
+              states.map(([k, x]) => [
+                '<button data-state="' + k + '">' + k + "</button>",
+                num(x.l),
+                pct(x.l / s.l),
+                num(x.n),
+                pct(x.rate),
+                pct(x.low),
+              ]),
+            ),
+          ) +
+          trend(f, "rate", "Monthly late rate") +
+          panel(
+            "Where delays concentrate",
+            "Share of selected delays · up to eight largest counts",
+            states
+              .slice(0, 8)
+              .map(([k, x]) => bar(k, x.l / s.l))
+              .join(""),
+            true,
+          );
+      } else if (key === "reviews") {
+        cards = [
+          ["Rated orders", num(s.v)],
+          ["Review coverage", pct(s.v / s.n)],
+          ["Before receipt", num(s.v - s.p)],
+          ["At or after receipt", num(s.p)],
+        ];
+        note =
+          num(b.v - b.p) +
+          " of " +
+          num(b.v) +
+          " late-order reviews came before receipt. Restricting the sample changes who is included. Neither comparison establishes causality.";
+        let legend =
+          '<b class="green">● All ratings</b> &nbsp; <b class="orange">● At or after receipt</b> · — means no ratings';
+        body =
+          panel(
+            "Low ratings by days past promise",
+            legend,
+            severity.map(([k, x]) => dual(k, x.low, x.after)).join(""),
+          ) +
+          panel(
+            "Low ratings by delivery status",
+            legend,
+            groups.map(([k, x]) => dual(k, x.low, x.after)).join("") +
+              table(
+                ["Status", "Rated", "Before", "At / after"],
+                groups.map(([k, x]) => [k, num(x.v), num(x.v - x.p), num(x.p)]),
+              ),
+          ) +
+          trend(f, "before", "Share answered before receipt") +
+          panel(
+            "Rating sample sizes",
+            "Ratings by days past promise",
+            table(
+              ["Days", "All", "At / after"],
+              severity.map(([k, x]) => [k, num(x.v), num(x.p)]),
+            ),
+          );
+      } else {
+        const get = (
+          method,
+          budget = +el("budget").value,
+          period = el("month").value,
+        ) =>
+          tests.find(
+            (r) =>
+              r.method === method && r.budget === budget && r.period === period,
+          );
+        let m = get("model"),
+          r = get("shortest"),
+          caps = [0.05, 0.1, 0.2];
+        cards = [
+          ["Orders checked", num(m.flagged)],
+          ["Delays found", m.hits],
+          ["False alerts", num(m.flagged - m.hits)],
+          ["Extra vs rule", m.hits - r.hits],
+        ];
+        note =
+          "At " +
+          pct(m.budget) +
+          " daily capacity, the model identified " +
+          m.hits +
+          " of " +
+          m.late +
+          " delays versus " +
+          r.hits +
+          " for the rule. Daily limits round up. Detection does not imply prevention.";
+        body =
+          panel(
+            "Share of delays detected",
+            '<b class="green">● Model</b> &nbsp; <b class="orange">● Shortest window</b> · All capacities',
+            caps
+              .map((c) =>
+                dual(pct(c), get("model", c).recall, get("shortest", c).recall),
+              )
+              .join(""),
+          ) +
+          panel(
+            "Precision by capacity",
+            "Share of flagged orders actually late",
+            caps.map((c) => bar(pct(c), get("model", c).precision)).join("") +
+              table(
+                ["Budget", "Checked", "Missed", "Lift"],
+                caps.map((c) => {
+                  let x = get("model", c);
+                  return [
+                    pct(c),
+                    num(x.flagged),
+                    x.late - x.hits,
+                    x.lift.toFixed(2) + "×",
+                  ];
+                }),
+              ),
+          ) +
+          panel(
+            "Selected workload by month",
+            "Capacity · " + pct(m.budget),
+            table(
+              [
+                "Month",
+                "Checked",
+                "Model hits",
+                "Rule hits",
+                "Precision",
+                "Recall",
+              ],
+              ["2018-06", "2018-07"]
+                .filter((k) => m.period === "overall" || m.period === k)
+                .map((k) => {
+                  let x = get("model", m.budget, k);
+                  return [
+                    k,
+                    num(x.flagged),
+                    x.hits,
+                    get("shortest", m.budget, k).hits,
+                    pct(x.precision),
+                    pct(x.recall),
+                  ];
+                }),
+            ),
+            true,
+          );
+      }
+      el("stats").innerHTML = cards
+        .map(
+          ([k, v]) =>
+            "<article><small>" +
+            k +
+            "</small><strong>" +
+            v +
+            "</strong></article>",
+        )
+        .join("");
+      find("aside").textContent = note;
+      find("section").innerHTML = body;
+      document.querySelectorAll("[data-state]").forEach(
+        (btn) =>
+          (btn.onclick = () => {
+            el("state").value = btn.dataset.state;
+            render();
+          }),
+      );
+      document.querySelectorAll(".plot button").forEach(
+        (btn) =>
+          (btn.onclick = () => {
+            btn.parentElement
+              .querySelectorAll("button")
+              .forEach((b) => b.setAttribute("aria-pressed", b === btn));
+            btn.closest("article").querySelector("b").textContent =
+              btn.getAttribute("aria-label");
+          }),
+      );
+    }
+    document.querySelectorAll("select").forEach((s) => (s.onchange = render));
+    el("reset").onclick = () => {
+      document
+        .querySelectorAll("select")
+        .forEach((s) => (s.selectedIndex = s.id === "budget" ? 1 : 0));
+      render();
+    };
+    window.onhashchange = render;
+    render();
+  </script>
+</html>

@@ -59,6 +59,8 @@ def prepare():
     d["late"] = d.delay.gt(0).astype(int)
     d["low"] = d.score.le(2).fillna(False).astype(int)
     d["rated"] = d.score.notna().astype(int)
+    d["post"] = (d.rated.eq(1) & (d.answered >= d.delivered)).astype(int)
+    d["post_low"] = d.post * d.low
     d["month"] = d.purchased.dt.strftime("%Y-%m")
     d["band"] = pd.cut(
         d.delay,
@@ -77,9 +79,13 @@ def summarize(d, keys):
             rated=("rated", "sum"),
             low=("low", "sum"),
             goods_brl=("value_brl", "sum"),
+            post=("post", "sum"),
+            post_low=("post_low", "sum"),
         )
         .reset_index()
     )
+    if "destination" not in keys or "band" not in keys:
+        g = g.drop(columns=["post", "post_low"])
     g["late_rate"] = g.late_count / g.orders
     g["low_rate"] = g.low / g.rated
     return g

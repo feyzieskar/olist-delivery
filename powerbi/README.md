@@ -2,7 +2,7 @@
 
 **4 pages · 27 DAX measures · 2 embedded Power Query tables · 51 visual containers**
 
-[Download the project ZIP](https://github.com/feyzieskar/olist-delivery/archive/refs/heads/main.zip) · [Research and methods](../README.md) · [Model definitions](Olist.SemanticModel/definition/tables)
+[Explore the web version on GitHub Pages](https://feyzieskar.github.io/olist-delivery/) · [Download the project ZIP](https://github.com/feyzieskar/olist-delivery/archive/refs/heads/main.zip) · [Research and methods](../README.md) · [Model definitions](Olist.SemanticModel/definition/tables)
 
 ## Open the report
 

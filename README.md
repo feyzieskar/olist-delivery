@@ -4,11 +4,15 @@
 
 Among late orders with ratings, **71.6% of responses came before the recorded delivery**. A team tracking customer experience should separate feedback during the wait from feedback after receipt.
 
-[Download the interactive dashboard](https://raw.githubusercontent.com/feyzieskar/olist-delivery/main/docs/index.html) · [Analysis code](analyze.py) · [SQL model](orders.sql) · [Result tables](results/)
+[**Open the live dashboard ↗**](https://feyzieskar.github.io/olist-delivery/) · [Download offline HTML](https://raw.githubusercontent.com/feyzieskar/olist-delivery/main/docs/index.html) · [Analysis code](analyze.py) · [SQL model](orders.sql) · [Result tables](results/)
 
-Save the HTML file and open it in a browser. It works offline. Filter by destination and purchase year, inspect monthly peaks or change the daily review budget.
+The web dashboard runs directly in a browser on macOS, Windows and mobile. It uses the same aggregate inputs as the Power BI report. No sign-in or installation is required.
 
-![Dashboard comparing low ratings across response windows and delivery delays](docs/preview.png)
+[Overview](https://feyzieskar.github.io/olist-delivery/#overview) · [Destinations](https://feyzieskar.github.io/olist-delivery/#states) · [Review timing](https://feyzieskar.github.io/olist-delivery/#reviews) · [Daily strategy](https://feyzieskar.github.io/olist-delivery/#strategy)
+
+Select a year and destination to explore the first three tabs. The strategy tab has its own test month and daily capacity controls. [Read the research summary](https://feyzieskar.github.io/olist-delivery/brief.html).
+
+[![Open the interactive delivery overview](docs/overview.png)](https://feyzieskar.github.io/olist-delivery/)
 
 ## Power BI report
 
